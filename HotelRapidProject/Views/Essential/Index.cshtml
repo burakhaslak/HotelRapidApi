@@ -1,0 +1,511 @@
+﻿@model HotelRapidProject.Models.DashboardViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>TravelHub - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Berkeley+Mono&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+          tailwind.config = {
+            darkMode: "class",
+            theme: {
+              extend: {
+                "colors": {
+                        "on-secondary-fixed-variant": "#3f4946",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#008560",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed-dim": "#bcc8d1",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#d8e4ed",
+                        "primary": "#00694c",
+                        "inverse-surface": "#303032",
+                        "tertiary": "#525e65",
+                        "primary-fixed": "#86f8c9",
+                        "on-tertiary-container": "#fbfcff",
+                        "inverse-primary": "#68dbae",
+                        "surface-container-high": "#e9e8e9",
+                        "surface-container-highest": "#e3e2e3",
+                        "on-secondary-container": "#5b6562",
+                        "secondary-fixed-dim": "#bfc9c5",
+                        "secondary": "#57605e",
+                        "outline": "#6d7a73",
+                        "surface-container": "#efedee",
+                        "on-background": "#1b1c1d",
+                        "surface-bright": "#fbf9fa",
+                        "on-surface": "#1b1c1d",
+                        "outline-variant": "#bccac1",
+                        "surface": "#fbf9fa",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#00513a",
+                        "on-primary-container": "#f5fff7",
+                        "on-secondary-fixed": "#141d1b",
+                        "tertiary-container": "#6a767e",
+                        "surface-dim": "#dbd9db",
+                        "on-tertiary-fixed": "#121d23",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#002115",
+                        "on-tertiary-fixed-variant": "#3d484f",
+                        "primary-fixed-dim": "#68dbae",
+                        "surface-container-low": "#f5f3f4",
+                        "on-surface-variant": "#3d4943",
+                        "secondary-fixed": "#dbe5e1",
+                        "secondary-container": "#d8e2de",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f2f0f1",
+                        "surface-variant": "#e3e2e3",
+                        "surface-tint": "#006c4e",
+                        "background": "#fbf9fa"
+                },
+                "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                },
+                "spacing": {
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "container-max": "1280px"
+                },
+                "fontFamily": {
+                        "h1": [
+                                "Inter"
+                        ],
+                        "body-lg": [
+                                "Inter"
+                        ],
+                        "display": [
+                                "Inter"
+                        ],
+                        "h3": [
+                                "Inter"
+                        ],
+                        "h2": [
+                                "Inter"
+                        ],
+                        "label-caps": [
+                                "Inter"
+                        ],
+                        "mono-data": [
+                                "Berkeley Mono"
+                        ],
+                        "body-sm": [
+                                "Inter"
+                        ]
+                },
+                "fontSize": {
+                        "h1": [
+                                "32px",
+                                {
+                                        "lineHeight": "1.2",
+                                        "letterSpacing": "-0.02em",
+                                        "fontWeight": "600"
+                                }
+                        ],
+                        "body-lg": [
+                                "16px",
+                                {
+                                        "lineHeight": "1.6",
+                                        "letterSpacing": "0em",
+                                        "fontWeight": "400"
+                                }
+                        ],
+                        "display": [
+                                "48px",
+                                {
+                                        "lineHeight": "1.1",
+                                        "letterSpacing": "-0.02em",
+                                        "fontWeight": "600"
+                                }
+                        ],
+                        "h3": [
+                                "18px",
+                                {
+                                        "lineHeight": "1.4",
+                                        "letterSpacing": "0em",
+                                        "fontWeight": "600"
+                                }
+                        ],
+                        "h2": [
+                                "24px",
+                                {
+                                        "lineHeight": "1.3",
+                                        "letterSpacing": "-0.01em",
+                                        "fontWeight": "600"
+                                }
+                        ],
+                        "label-caps": [
+                                "12px",
+                                {
+                                        "lineHeight": "1",
+                                        "letterSpacing": "0.05em",
+                                        "fontWeight": "600"
+                                }
+                        ],
+                        "mono-data": [
+                                "13px",
+                                {
+                                        "lineHeight": "1",
+                                        "letterSpacing": "0em",
+                                        "fontWeight": "400"
+                                }
+                        ],
+                        "body-sm": [
+                                "14px",
+                                {
+                                        "lineHeight": "1.5",
+                                        "letterSpacing": "0em",
+                                        "fontWeight": "400"
+                                }
+                        ]
+                }
+        },
+            },
+          }
+    </script>
+    <style>
+        .shadow-ambient {
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .backdrop-blur-nav {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg min-h-screen">
+    <!-- TopNavBar -->
+    <nav class="bg-surface/80 backdrop-blur-nav text-primary border-b-[0.5px] border-outline-variant full-width top-0 z-50 h-[64px] sticky">
+        <div class="flex justify-between items-center w-full px-md max-w-container-max mx-auto h-16">
+            <div class="flex items-center gap-2 text-h2 font-h2 font-bold text-primary">
+                <span>TravelHub</span>
+            </div>
+            <div class="hidden md:flex items-center gap-6 font-body-sm text-body-sm h-full">
+                <a class="h-full flex items-center text-on-surface-variant hover:text-primary transition-colors duration-200 text-sm px-1" href="/Hotel/Index/">Hotels</a>
+                <a class="h-full flex items-center text-on-surface-variant hover:text-primary transition-colors duration-200 text-sm px-1" href="/Essential/Index/">Live Data</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button class="cursor-pointer active:opacity-80 hover:text-primary transition-colors duration-200 text-on-surface-variant">
+                    <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                </button>
+                <button class="cursor-pointer active:opacity-80 hover:text-primary transition-colors duration-200 text-on-surface-variant">
+                    <span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Content Canvas -->
+    <main class="max-w-container-max mx-auto px-md py-lg">
+        <header class="mb-lg">
+            <h1 class="font-h1 text-h1 text-on-background">Live Intelligence</h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Real-time metrics for your Istanbul itinerary.</p>
+        </header>
+        <!-- 2x2 Grid of Widget Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+            <!-- Card 1 (Currency) -->
+            <div class="bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-[16px] p-md shadow-ambient">
+                <div class="flex justify-between items-center mb-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden flex items-center justify-center border border-outline-variant">
+                            <img alt="Turkey Flag" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6gN0an_IOjnk0dU8_r4Cjm2T81xUBV-9k_73Wws21HGmsHhx2xTaDfRcHRJzUTIYXSBdYcSUSKhakC8B1-JuJqW6PF-PztdyX3fo-Du2BAN1jBtoCym9bJxZgq7zm7KHXOTeKWKwd33g8UEb4v8r8hQwaq7-g-aYDBTumRsELuScYuIR_XdxbRWjR0K6_D19yGZQWLEyjXYaFt4EadU-PEuDFOskfYLkVyD7h1k95958w5F8InSrKepbRKSchzNUybHYbC2eBGQk" />
+                        </div>
+                        <div>
+                            <h3 class="font-h3 text-h3 text-on-background">Turkish Lira (TRY)</h3>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                                <span class="font-label-caps text-label-caps text-on-surface-variant">LIVE MARKET RATES</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-xs mt-md">
+                    <!-- USD Row -->
+                    <div class="flex justify-between items-center py-sm border-b border-surface-container last:border-0">
+                        <div class="flex items-center gap-3">
+                            <img alt="US Flag" class="w-5 h-auto rounded-[2px]" src="https://flagcdn.com/w40/us.png" />
+                            <span class="font-body-sm text-body-sm text-on-background">USD</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="font-mono-data text-mono-data text-on-background">₺ @Model.Usd?.exchange_rate.ToString("0.00")</span>
+
+                            @{
+                                double usdChange = 0;
+                                if (Model.Usd != null && Model.Usd.previous_close > 0)
+                                {
+                                    usdChange = ((Model.Usd.exchange_rate - Model.Usd.previous_close) / Model.Usd.previous_close) * 100;
+                                }
+                            }
+
+                            <span class="font-body-sm text-body-sm @(usdChange >= 0 ? "text-primary" : "text-error") flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">
+                                    @(usdChange >= 0 ? "arrow_upward" : "arrow_downward")
+                                </span>
+                                @Math.Abs(usdChange).ToString("0.00")%
+                            </span>
+                        </div>
+                    </div>
+                    <!-- EUR Row -->
+                    <div class="flex justify-between items-center py-sm border-b border-surface-container last:border-0">
+                        <div class="flex items-center gap-3">
+                            <img alt="EU Flag" class="w-5 h-auto rounded-[2px]" src="https://flagcdn.com/w40/eu.png" />
+                            <span class="font-body-sm text-body-sm text-on-background">EUR</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="font-mono-data text-mono-data text-on-background">₺ @(Model.Eur?.exchange_rate.ToString("0.00") ?? "0.00")</span>
+
+                            @{
+                                double eurChange = 0;
+                                if (Model.Eur != null && Model.Eur.previous_close > 0)
+                                {
+                                    eurChange = ((Model.Eur.exchange_rate - Model.Eur.previous_close) / Model.Eur.previous_close) * 100;
+                                }
+                            }
+
+                            <span class="font-body-sm text-body-sm @(eurChange >= 0 ? "text-primary" : "text-error") flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">
+                                    @(eurChange >= 0 ? "arrow_upward" : "arrow_downward")
+                                </span>
+                                @Math.Abs(eurChange).ToString("0.00")%
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center py-sm border-b border-surface-container last:border-0">
+                        <div class="flex items-center gap-3">
+                            <img alt="UK Flag" class="w-5 h-auto rounded-[2px]" src="https://flagcdn.com/w40/gb.png" />
+                            <span class="font-body-sm text-body-sm text-on-background">GBP</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="font-mono-data text-mono-data text-on-background">₺ @(Model.Gbp?.exchange_rate.ToString("0.00") ?? "0.00")</span>
+
+                            @{
+                                double gbpChange = 0;
+                                if (Model.Gbp != null && Model.Gbp.previous_close > 0)
+                                {
+                                    gbpChange = ((Model.Gbp.exchange_rate - Model.Gbp.previous_close) / Model.Gbp.previous_close) * 100;
+                                }
+                            }
+
+                            <span class="font-body-sm text-body-sm @(gbpChange >= 0 ? "text-primary" : "text-error") flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">
+                                    @(gbpChange >= 0 ? "arrow_upward" : "arrow_downward")
+                                </span>
+                                @Math.Abs(gbpChange).ToString("0.00")%
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center py-sm border-b border-surface-container last:border-0">
+                        <div class="flex items-center gap-3">
+                            <img alt="RU Flag" class="w-5 h-auto rounded-[2px]" src="https://flagcdn.com/w40/ru.png" />
+                            <span class="font-body-sm text-body-sm text-on-background">RUB</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="font-mono-data text-mono-data text-on-background">₺ @(Model.Rub?.exchange_rate.ToString("0.000") ?? "0.000")</span>
+
+                            @{
+                                double rubChange = 0;
+                                if (Model.Rub != null && Model.Rub.previous_close > 0)
+                                {
+                                    rubChange = ((Model.Rub.exchange_rate - Model.Rub.previous_close) / Model.Rub.previous_close) * 100;
+                                }
+                            }
+
+                            <span class="font-body-sm text-body-sm @(rubChange >= 0 ? "text-primary" : "text-error") flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">
+                                    @(rubChange >= 0 ? "arrow_upward" : "arrow_downward")
+                                </span>
+                                @Math.Abs(rubChange).ToString("0.00")%
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 2 (Fuel) -->
+            <div class="bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-[16px] p-md shadow-ambient">
+                <div class="flex items-center gap-3 mb-md">
+                    <span class="material-symbols-outlined text-primary text-[24px]">local_gas_station</span>
+                    <h3 class="font-h3 text-h3 text-on-background">Fuel Index</h3>
+                </div>
+                <div class="flex flex-col gap-sm">
+                    @{
+                        double liveEurRate = Model.Eur != null ? Model.Eur.exchange_rate : 0;
+
+                        // Virgülleri noktaya çevirip Double'a cast ediyoruz. Boşsa 0 sayıyoruz.
+                        double gasolineEur = Model.TurkeyFuel != null ? Convert.ToDouble(Model.TurkeyFuel.gasoline.Replace(",", "."), System.Globalization.CultureInfo.InvariantCulture) : 0;
+                        double dieselEur = Model.TurkeyFuel != null ? Convert.ToDouble(Model.TurkeyFuel.diesel.Replace(",", "."), System.Globalization.CultureInfo.InvariantCulture) : 0;
+                        double lpgEur = Model.TurkeyFuel != null ? Convert.ToDouble(Model.TurkeyFuel.lpg.Replace(",", "."), System.Globalization.CultureInfo.InvariantCulture) : 0;
+
+                        // Kendi Euro kurumuzla çarparak anlık TL fiyatını buluyoruz!
+                        double gasolineTry = gasolineEur * liveEurRate;
+                        double dieselTry = dieselEur * liveEurRate;
+                        double lpgTry = lpgEur * liveEurRate;
+                    }
+
+                    <div>
+                        <div class="flex justify-between items-end mb-1">
+                            <span class="font-body-sm text-body-sm text-on-surface-variant">Gasoline</span>
+                            <span class="font-mono-data text-mono-data text-on-background">₺ @gasolineTry.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) / L</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+                            <div class="h-full bg-primary-container w-[85%] rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-xs">
+                        <div class="flex justify-between items-end mb-1">
+                            <span class="font-body-sm text-body-sm text-on-surface-variant">Diesel</span>
+                            <span class="font-mono-data text-mono-data text-on-background">₺ @dieselTry.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) / L</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+                            <div class="h-full bg-primary-fixed-dim w-[75%] rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-xs">
+                        <div class="flex justify-between items-end mb-1">
+                            <span class="font-body-sm text-body-sm text-on-surface-variant">LPG</span>
+                            <span class="font-mono-data text-mono-data text-on-background">₺ @lpgTry.ToString("N2", System.Globalization.CultureInfo.InvariantCulture) / L</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+                            <div class="h-full bg-tertiary-fixed-dim w-[40%] rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3 (Crypto) -->
+            <div class="bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-[16px] p-md shadow-ambient">
+                <div class="flex justify-between items-center py-sm border-b border-surface-container last:border-0">
+                    <div class="flex items-center gap-3">
+                        <img src="https://cryptologos.cc/logos/bitcoin-btc-logo.svg" alt="BTC Logo" class="w-8 h-8 drop-shadow-sm" />
+                        <div class="flex flex-col">
+                            <span class="font-body-sm text-body-sm text-on-background font-medium">Bitcoin</span>
+                            <span class="font-label-caps text-label-caps text-on-surface-variant">BTC</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="font-mono-data text-mono-data text-on-background">$ @(Model.Btc != null ? Convert.ToDouble(Model.Btc.lastPrice, System.Globalization.CultureInfo.InvariantCulture).ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "0.00")</span>
+                        @{
+                            double btcPercent = Model.Btc != null ? Convert.ToDouble(Model.Btc.priceChangePercent, System.Globalization.CultureInfo.InvariantCulture) : 0;
+                        }
+                        <span class="@(btcPercent >= 0 ? "bg-[#f0faf6] text-primary-container" : "bg-error-container text-on-error-container") px-2 py-0.5 rounded-full font-label-caps text-[10px] mt-1">
+                            @(btcPercent >= 0 ? "+" : "")@btcPercent.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center py-sm border-b border-surface-container last:border-0">
+                    <div class="flex items-center gap-3">
+                        <img src="https://cryptologos.cc/logos/ethereum-eth-logo.svg" alt="ETH Logo" class="w-8 h-8 drop-shadow-sm" />
+                        <div class="flex flex-col">
+                            <span class="font-body-sm text-body-sm text-on-background font-medium">Ethereum</span>
+                            <span class="font-label-caps text-label-caps text-on-surface-variant">ETH</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="font-mono-data text-mono-data text-on-background">$ @(Model.Eth != null ? Convert.ToDouble(Model.Eth.lastPrice, System.Globalization.CultureInfo.InvariantCulture).ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "0.00")</span>
+                        @{
+                            double ethPercent = Model.Eth != null ? Convert.ToDouble(Model.Eth.priceChangePercent, System.Globalization.CultureInfo.InvariantCulture) : 0;
+                        }
+                        <span class="@(ethPercent >= 0 ? "bg-[#f0faf6] text-primary-container" : "bg-error-container text-on-error-container") px-2 py-0.5 rounded-full font-label-caps text-[10px] mt-1">
+                            @(ethPercent >= 0 ? "+" : "")@ethPercent.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center py-sm border-b border-surface-container last:border-0">
+                    <div class="flex items-center gap-3">
+                        <img src="https://cryptologos.cc/logos/bnb-bnb-logo.svg" alt="BNB Logo" class="w-8 h-8 drop-shadow-sm" />
+                        <div class="flex flex-col">
+                            <span class="font-body-sm text-body-sm text-on-background font-medium">Binance</span>
+                            <span class="font-label-caps text-label-caps text-on-surface-variant">BNB</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="font-mono-data text-mono-data text-on-background">$ @(Model.Bnb != null ? Convert.ToDouble(Model.Bnb.lastPrice, System.Globalization.CultureInfo.InvariantCulture).ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "0.00")</span>
+                        @{
+                            double bnbPercent = Model.Bnb != null ? Convert.ToDouble(Model.Bnb.priceChangePercent, System.Globalization.CultureInfo.InvariantCulture) : 0;
+                        }
+                        <span class="@(bnbPercent >= 0 ? "bg-[#f0faf6] text-primary-container" : "bg-error-container text-on-error-container") px-2 py-0.5 rounded-full font-label-caps text-[10px] mt-1">
+                            @(bnbPercent >= 0 ? "+" : "")@bnbPercent.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)%
+                        </span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center py-sm border-b border-surface-container last:border-0">
+                    <div class="flex items-center gap-3">
+                        <img src="https://cryptologos.cc/logos/solana-sol-logo.svg" alt="SOL Logo" class="w-8 h-8 drop-shadow-sm rounded-full" />
+                        <div class="flex flex-col">
+                            <span class="font-body-sm text-body-sm text-on-background font-medium">Solana</span>
+                            <span class="font-label-caps text-label-caps text-on-surface-variant">SOL</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end">
+                        <span class="font-mono-data text-mono-data text-on-background">$ @(Model.Sol != null ? Convert.ToDouble(Model.Sol.lastPrice, System.Globalization.CultureInfo.InvariantCulture).ToString("N2", System.Globalization.CultureInfo.InvariantCulture) : "0.00")</span>
+                        @{
+                            double solPercent = Model.Sol != null ? Convert.ToDouble(Model.Sol.priceChangePercent, System.Globalization.CultureInfo.InvariantCulture) : 0;
+                        }
+                        <span class="@(solPercent >= 0 ? "bg-[#f0faf6] text-primary-container" : "bg-error-container text-on-error-container") px-2 py-0.5 rounded-full font-label-caps text-[10px] mt-1">
+                            @(solPercent >= 0 ? "+" : "")@solPercent.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)%
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 4 (Weather) -->
+            <div class="bg-gradient-to-br from-[#e8f4fd] to-surface-container-lowest border-[0.5px] border-outline-variant rounded-[16px] p-md shadow-ambient relative overflow-hidden">
+                <div class="flex justify-between items-start z-10 relative">
+                    <div>
+                        <h3 class="font-h3 text-h3 text-on-background">@(Model.IstanbulWeather?.name ?? "Istanbul")</h3>
+                        <p class="font-body-sm text-body-sm text-on-surface-variant mt-1 capitalize">
+                            @(Model.IstanbulWeather?.weather?.FirstOrDefault()?.description ?? "Partly Cloudy")
+                        </p>
+                    </div>
+                    <span class="bg-surface-container-lowest text-tertiary-container border border-outline-variant px-3 py-1 rounded-[16px] font-label-caps text-label-caps shadow-sm">
+                        Humidity @(Model.IstanbulWeather?.main?.humidity ?? 0)%
+                    </span>
+                </div>
+
+                <div class="mt-lg flex items-end gap-4 z-10 relative">
+                    @{
+                        // Fahrenheit'ı Celsius'a Çevirme İşlemi
+                        double fahrenheit = Model.IstanbulWeather?.main?.temp ?? 0;
+                        double celsius = 0;
+
+                        if (fahrenheit > 0)
+                        {
+                            celsius = (fahrenheit - 32) * 5 / 9;
+                        }
+                    }
+                    <span class="font-display text-display text-on-background">
+                        @Math.Round(celsius)°<span class="text-h2 font-h2 text-on-surface-variant">C</span>
+                    </span>
+                </div>
+
+                <div class="absolute -bottom-4 -right-4 w-32 h-32 opacity-80 z-0">
+                    <svg fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" fill="#FCD34D" r="20"></circle>
+                        <path d="M40 60 C40 45, 70 45, 70 60 C80 60, 80 75, 70 75 L30 75 C20 75, 20 60, 40 60 Z" fill="#ffffff" stroke="#e3e2e3" stroke-width="1"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

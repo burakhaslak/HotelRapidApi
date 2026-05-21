@@ -1,0 +1,445 @@
+﻿@{
+	Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+	<title>TravelHub - Hotel Search</title>
+	<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Berkeley+Mono&amp;display=swap" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+	<script id="tailwind-config">
+		tailwind.config = {
+			darkMode: "class",
+			theme: {
+				extend: {
+					"colors": {
+						"on-secondary-fixed-variant": "#3f4946",
+						"surface-container-lowest": "#ffffff",
+						"primary-container": "#008560",
+						"error-container": "#ffdad6",
+						"on-primary": "#ffffff",
+						"tertiary-fixed-dim": "#bcc8d1",
+						"on-error-container": "#93000a",
+						"tertiary-fixed": "#d8e4ed",
+						"primary": "#00694c",
+						"inverse-surface": "#303032",
+						"tertiary": "#525e65",
+						"primary-fixed": "#86f8c9",
+						"on-tertiary-container": "#fbfcff",
+						"inverse-primary": "#68dbae",
+						"surface-container-high": "#e9e8e9",
+						"surface-container-highest": "#e3e2e3",
+						"on-secondary-container": "#5b6562",
+						"secondary-fixed-dim": "#bfc9c5",
+						"secondary": "#57605e",
+						"outline": "#6d7a73",
+						"surface-container": "#efedee",
+						"on-background": "#1b1c1d",
+						"surface-bright": "#fbf9fa",
+						"on-surface": "#1b1c1d",
+						"outline-variant": "#bccac1",
+						"surface": "#fbf9fa",
+						"error": "#ba1a1a",
+						"on-primary-fixed-variant": "#00513a",
+						"on-primary-container": "#f5fff7",
+						"on-secondary-fixed": "#141d1b",
+						"tertiary-container": "#6a767e",
+						"surface-dim": "#dbd9db",
+						"on-tertiary-fixed": "#121d23",
+						"on-tertiary": "#ffffff",
+						"on-error": "#ffffff",
+						"on-primary-fixed": "#002115",
+						"on-tertiary-fixed-variant": "#3d484f",
+						"primary-fixed-dim": "#68dbae",
+						"surface-container-low": "#f5f3f4",
+						"on-surface-variant": "#3d4943",
+						"secondary-fixed": "#dbe5e1",
+						"secondary-container": "#d8e2de",
+						"on-secondary": "#ffffff",
+						"inverse-on-surface": "#f2f0f1",
+						"surface-variant": "#e3e2e3",
+						"surface-tint": "#006c4e",
+						"background": "#fbf9fa"
+					},
+					"borderRadius": {
+						"DEFAULT": "0.25rem",
+						"lg": "0.5rem",
+						"xl": "0.75rem",
+						"full": "9999px",
+						"2xl": "1rem"
+					},
+					"spacing": {
+						"lg": "48px",
+						"gutter": "24px",
+						"xl": "80px",
+						"xs": "4px",
+						"base": "8px",
+						"md": "24px",
+						"sm": "12px",
+						"container-max": "1280px"
+					},
+					"fontFamily": {
+						"h1": ["Inter"],
+						"body-lg": ["Inter"],
+						"display": ["Inter"],
+						"h3": ["Inter"],
+						"h2": ["Inter"],
+						"label-caps": ["Inter"],
+						"mono-data": ["Berkeley Mono"],
+						"body-sm": ["Inter"]
+					},
+					"fontSize": {
+						"h1": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+						"body-lg": ["16px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+						"display": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+						"h3": ["18px", { "lineHeight": "1.4", "letterSpacing": "0em", "fontWeight": "600" }],
+						"h2": ["24px", { "lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+						"label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+						"mono-data": ["13px", { "lineHeight": "1", "letterSpacing": "0em", "fontWeight": "400" }],
+						"body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }]
+					}
+				}
+			}
+		}
+	</script>
+	<style>
+		.custom-gradient {
+			background: linear-gradient(135deg, #f0faf6 0%, #e8f4fd 100%);
+		}
+
+		.ambient-shadow {
+			box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+		}
+	</style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+	<!-- TopNavBar -->
+	<header class="bg-surface/80 backdrop-blur-md border-b-[0.5px] border-outline-variant docked full-width top-0 z-50 h-[64px] sticky">
+		<div class="flex justify-between items-center w-full px-md max-w-container-max mx-auto h-16">
+			<div class="flex items-center gap-2 text-h2 font-h2 font-bold text-primary">
+				<span>TravelHub</span>
+			</div>
+			<nav class="hidden md:flex items-center gap-lg h-full">
+				<a class="h-full flex items-center text-on-surface-variant hover:text-primary transition-colors duration-200 text-sm px-1" href="/Hotel/Index/">Hotels</a>
+				<a class="h-full flex items-center text-on-surface-variant hover:text-primary transition-colors duration-200 text-sm px-1" href="/Essential/Index/">Live Data</a>
+			</nav>
+			<div class="flex items-center gap-sm">
+				<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-80 p-2">
+					<span class="material-symbols-outlined">notifications</span>
+				</button>
+				<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-80 p-2">
+					<span class="material-symbols-outlined">account_circle</span>
+				</button>
+			</div>
+		</div>
+	</header>
+	<main>
+		<!-- Hero & Search Section -->
+		<section class="custom-gradient py-xl px-md border-b-[0.5px] border-outline-variant relative">
+			<div class="max-w-container-max mx-auto text-center mb-lg">
+				<h1 class="font-display text-display text-on-surface mb-base">Discover hotels around the world</h1>
+				<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Find the perfect stay for your next adventure with our curated selection of premium accommodations.</p>
+			</div>
+			<!-- Search Card -->
+			<div class="max-w-4xl mx-auto bg-surface-container-lowest rounded-2xl border-[0.5px] border-outline-variant p-md ambient-shadow transform translate-y-8 relative z-10">
+				<form method="get" asp-controller="Hotel" asp-action="Search" class="grid grid-cols-1 md:grid-cols-12 gap-md">
+
+					<!-- Destination Input -->
+					<div class="md:col-span-12">
+						<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs">Destination</label>
+						<div class="relative">
+							<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">location_on</span>
+							<!-- DİKKAT: name="cityName" eklendi -->
+							<input name="cityName" class="w-full pl-xl pr-sm py-sm bg-surface-bright border-[0.5px] border-outline-variant rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all font-body-sm text-body-sm text-on-surface placeholder:text-outline h-12" placeholder="City or destination — e.g. Milan, Prague, Paris" type="text" required />
+						</div>
+					</div>
+
+					<!-- Dates -->
+					<div class="md:col-span-6 grid grid-cols-2 gap-sm">
+						<div>
+							<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs">Check-in</label>
+							<div class="relative">
+								<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">calendar_today</span>
+								<input name="checkIn" class="w-full pl-xl pr-sm py-sm bg-surface-bright border-[0.5px] border-outline-variant rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all font-body-sm text-body-sm text-on-surface placeholder:text-outline h-12" type="date"  />
+							</div>
+						</div>
+						<div>
+							<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs">Check-out</label>
+							<div class="relative">
+								<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-outline">calendar_today</span>
+								<input name="checkOut" class="w-full pl-xl pr-sm py-sm bg-surface-bright border-[0.5px] border-outline-variant rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all font-body-sm text-body-sm text-on-surface placeholder:text-outline h-12" type="date"  />
+							</div>
+						</div>
+					</div>
+
+					<!-- Guests & Rooms -->
+					<div class="md:col-span-6 grid grid-cols-3 gap-sm">
+						<!-- Adults -->
+						<div>
+							<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs text-center">Adults</label>
+							<div class="flex items-center justify-between bg-surface-bright border-[0.5px] border-outline-variant rounded-xl h-12 px-2">
+								<button type="button" onclick="updateCount('adults', -1)" class="w-8 h-8 flex items-center justify-center text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">remove</span></button>
+								<span id="adults-display" class="font-mono-data text-mono-data text-on-surface">2</span>
+								<input type="hidden" name="adults" id="adults-input" value="2" />
+								<button type="button" onclick="updateCount('adults', 1)" class="w-8 h-8 flex items-center justify-center text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">add</span></button>
+							</div>
+						</div>
+						<!-- Children -->
+						<div>
+							<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs text-center">Children</label>
+							<div class="flex items-center justify-between bg-surface-bright border-[0.5px] border-outline-variant rounded-xl h-12 px-2">
+								<button type="button" onclick="updateCount('children', -1)" class="w-8 h-8 flex items-center justify-center text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">remove</span></button>
+								<span id="children-display" class="font-mono-data text-mono-data text-on-surface">0</span>
+								<input type="hidden" name="children" id="children-input" value="0" />
+								<button type="button" onclick="updateCount('children', 1)" class="w-8 h-8 flex items-center justify-center text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">add</span></button>
+							</div>
+						</div>
+						<!-- Rooms -->
+						<div>
+							<label class="block font-label-caps text-label-caps text-on-surface-variant mb-xs text-center">Rooms</label>
+							<div class="flex items-center justify-between bg-surface-bright border-[0.5px] border-outline-variant rounded-xl h-12 px-2">
+								<button type="button" onclick="updateCount('rooms', -1)" class="w-8 h-8 flex items-center justify-center text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">remove</span></button>
+								<span id="rooms-display" class="font-mono-data text-mono-data text-on-surface">1</span>
+								<input type="hidden" name="rooms" id="rooms-input" value="1" />
+								<button type="button" onclick="updateCount('rooms', 1)" class="w-8 h-8 flex items-center justify-center text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">add</span></button>
+							</div>
+						</div>
+					</div>
+
+					<!-- Search Button -->
+					<div class="md:col-span-12 flex justify-end mt-sm">
+						<!-- Buton type="submit" olmalı ki formu göndersin -->
+						<button type="submit" class="bg-primary text-on-primary font-body-sm text-body-sm font-medium px-xl py-sm rounded-lg hover:bg-primary/90 transition-colors border-t-[1px] border-t-white/20 h-12 flex items-center gap-2 cursor-pointer">
+							<span class="material-symbols-outlined text-[20px]">search</span>
+							Search Hotels
+						</button>
+					</div>
+				</form>
+			</div>
+		</section>
+		<!-- Main Content Area -->
+		<div class="max-w-container-max mx-auto px-md pt-xl mt-md pb-xl">
+			<!-- Context Tab Bar -->
+			<div class="flex items-center gap-lg border-b-[0.5px] border-outline-variant mb-lg">
+				<button class="font-body-sm text-body-sm text-primary border-b-2 border-primary pb-sm flex items-center gap-2">
+					<span class="material-symbols-outlined text-[20px]">hotel</span>
+					Hotels
+				</button>
+			</div>
+			<div class="flex flex-col md:flex-row gap-gutter">
+				<!-- Filters Sidebar -->
+				<aside class="w-full md:w-[220px] flex-shrink-0 flex flex-col gap-lg">
+					<!-- Star Rating -->
+					<div>
+						<h3 class="font-h3 text-h3 text-on-surface mb-md">Star Rating</h3>
+						<div class="flex flex-col gap-sm">
+							<label class="flex items-center gap-3 cursor-pointer group">
+								<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20 bg-surface-bright" type="checkbox" />
+								<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors flex items-center">
+									5 Stars <span class="material-symbols-outlined text-[16px] ml-1 text-[#f59e0b]" data-weight="fill">star</span>
+								</span>
+							</label>
+							<label class="flex items-center gap-3 cursor-pointer group">
+								<input checked="" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20 bg-surface-bright" type="checkbox" />
+								<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors flex items-center">
+									4 Stars <span class="material-symbols-outlined text-[16px] ml-1 text-[#f59e0b]" data-weight="fill">star</span>
+								</span>
+							</label>
+							<label class="flex items-center gap-3 cursor-pointer group">
+								<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20 bg-surface-bright" type="checkbox" />
+								<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors flex items-center">
+									3 Stars <span class="material-symbols-outlined text-[16px] ml-1 text-[#f59e0b]" data-weight="fill">star</span>
+								</span>
+							</label>
+						</div>
+					</div>
+					<div class="h-[0.5px] bg-outline-variant w-full"></div>
+					<!-- Price Range -->
+					<div>
+						<h3 class="font-h3 text-h3 text-on-surface mb-md">Price per night</h3>
+						<div class="px-2">
+							<div class="h-1 w-full bg-surface-variant rounded-full mb-md relative">
+								<div class="absolute left-[20%] right-[40%] h-full bg-primary rounded-full"></div>
+								<div class="absolute left-[20%] w-4 h-4 bg-surface-container-lowest border-2 border-primary rounded-full top-1/2 -translate-y-1/2 -ml-2 cursor-pointer"></div>
+								<div class="absolute right-[40%] w-4 h-4 bg-surface-container-lowest border-2 border-primary rounded-full top-1/2 -translate-y-1/2 -mr-2 cursor-pointer"></div>
+							</div>
+							<div class="flex justify-between font-mono-data text-mono-data text-on-surface-variant">
+								<span>$50</span>
+								<span>$350+</span>
+							</div>
+						</div>
+					</div>
+					<div class="h-[0.5px] bg-outline-variant w-full"></div>
+					<!-- Amenities -->
+					<div>
+						<h3 class="font-h3 text-h3 text-on-surface mb-md">Amenities</h3>
+						<div class="flex flex-col gap-sm">
+							<label class="flex items-center gap-3 cursor-pointer group">
+								<input checked="" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20 bg-surface-bright" type="checkbox" />
+								<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Free WiFi</span>
+							</label>
+							<label class="flex items-center gap-3 cursor-pointer group">
+								<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20 bg-surface-bright" type="checkbox" />
+								<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Pool</span>
+							</label>
+							<label class="flex items-center gap-3 cursor-pointer group">
+								<input checked="" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20 bg-surface-bright" type="checkbox" />
+								<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Breakfast included</span>
+							</label>
+							<label class="flex items-center gap-3 cursor-pointer group">
+								<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/20 bg-surface-bright" type="checkbox" />
+								<span class="font-body-sm text-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Gym</span>
+							</label>
+						</div>
+					</div>
+				</aside>
+				<!-- Results Grid -->
+				<div class="flex-1">
+					<!-- Sort Bar -->
+					<div class="flex items-center justify-between mb-md">
+						<span class="font-body-lg text-body-lg text-on-surface"><strong>20 hotels</strong> found for Milano</span>
+						<div class="flex items-center gap-2">
+							<span class="font-body-sm text-body-sm text-on-surface-variant">Sort by:</span>
+							<select class="bg-transparent border-none text-primary font-body-sm text-body-sm font-medium focus:ring-0 cursor-pointer pr-8 py-1">
+								<option>Recommended</option>
+								<option>Price: Low to High</option>
+								<option>Price: High to Low</option>
+								<option>Guest Rating</option>
+							</select>
+						</div>
+					</div>
+					<!-- Grid -->
+					<div class="grid grid-cols-1 xl:grid-cols-2 gap-md">
+						<!-- Hotel Card 1 -->
+						<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-2xl overflow-hidden hover:ambient-shadow transition-shadow group flex flex-col sm:flex-row h-auto sm:h-[200px]">
+							<div class="w-full sm:w-[200px] h-[200px] bg-surface-variant relative flex-shrink-0">
+								<img alt="Luxury hotel exterior" class="w-full h-full object-cover" data-alt="A pristine modern luxury hotel building captured during golden hour. The architecture features clean, minimalist lines with expansive glass windows reflecting the warm evening sky. The setting is a sophisticated European city street, exuding a calm, high-end corporate elegance. The color palette emphasizes crisp whites, deep slate grays, and soft sky blues. The lighting is soft and cinematic, emphasizing the sleek materials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJkzYJ5wUL-4wrF2MVY3HYfgaHL9QGgSEmfQTnz6mx-ZtGkDZFVnLgz5W3Ypnp14xO_sdwdMcumo2iL8q3dJI722wEtgQMWhDJR2Oyy13U33WGwpQIo6th1wfo_5azRJDRWbhEM1yhtfjGtpCuaoTX8e23-bUeEaUvKqYaoUzeuOdGXlFVQ0Rkcw6crxIONNiKZ5YjfYw0GAZ5SlnOvkhni_9TDr93WvhRveXpkpDdR5Rl33aqCF_MOBWdSgTTce_MgM6_LL3yXbM" />
+								<button class="absolute top-sm right-sm w-8 h-8 bg-surface-container-lowest/80 backdrop-blur rounded-full flex items-center justify-center text-outline hover:text-error transition-colors">
+									<span class="material-symbols-outlined text-[18px]">favorite</span>
+								</button>
+							</div>
+							<div class="p-md flex flex-col justify-between flex-1">
+								<div>
+									<div class="flex items-center gap-2 mb-xs">
+										<span class="bg-[#f0faf6] text-primary px-2 py-1 rounded-full font-label-caps text-label-caps flex items-center gap-1">
+											<span class="material-symbols-outlined text-[14px]" data-weight="fill">star</span> 4.8
+										</span>
+										<span class="font-body-sm text-body-sm text-on-surface-variant">Exceptional (420 reviews)</span>
+									</div>
+									<h4 class="font-h3 text-h3 text-on-surface mb-1">Excelsior Hotel Gallia</h4>
+									<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+										<span class="material-symbols-outlined text-[16px]">location_on</span>
+										Central Station, Milano
+									</p>
+								</div>
+								<div class="flex items-end justify-between mt-md sm:mt-0">
+									<div>
+										<div class="font-mono-data text-[20px] text-on-surface font-semibold">$345 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ night</span></div>
+										<div class="font-body-sm text-[12px] text-on-surface-variant">Total: $1,035</div>
+									</div>
+									<button class="text-primary font-body-sm text-body-sm font-medium hover:text-primary-container transition-colors flex items-center gap-1">
+										View Details <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+									</button>
+								</div>
+							</div>
+						</div>
+						<!-- Hotel Card 2 -->
+						<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-2xl overflow-hidden hover:ambient-shadow transition-shadow group flex flex-col sm:flex-row h-auto sm:h-[200px]">
+							<div class="w-full sm:w-[200px] h-[200px] bg-surface-variant relative flex-shrink-0">
+								<img alt="Boutique hotel resort pool" class="w-full h-full object-cover" data-alt="A serene outdoor pool area at an upscale boutique hotel. The pool is lined with minimalist, pristine white lounge chairs under subtle beige umbrellas. The water is a crystal-clear, inviting pale aqua. The overall mood is relaxed yet highly structured and professional, characteristic of a premium travel experience. The lighting is bright and airy, typical of a light-mode UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl5gD5v3g-stMoW8lCT7MUn2IaxDCmChuIhSauQpQKTALGc-eQ3jXI1GhNlgqSNm3Ls65RTGwu91JqzMYPfoY9tV0wXETtbg0_KMjWYhJHlJV9lxdC-sMBweOLTt4_av6N1rfWDaZ5I1hhQBlbaKy9X9THd6cagy3xd_EZ_-FFf4_QxlZ63pXxpi18sXbNZRaw_pFX54F-qM97nJtvkNhDYDVJ7BI1E14EAXXMNre1MddhsUk5LgjESGtSe45qDN4EJodyhV2kgVs" />
+								<button class="absolute top-sm right-sm w-8 h-8 bg-surface-container-lowest/80 backdrop-blur rounded-full flex items-center justify-center text-outline hover:text-error transition-colors">
+									<span class="material-symbols-outlined text-[18px]">favorite</span>
+								</button>
+							</div>
+							<div class="p-md flex flex-col justify-between flex-1">
+								<div>
+									<div class="flex items-center gap-2 mb-xs">
+										<span class="bg-[#f0faf6] text-primary px-2 py-1 rounded-full font-label-caps text-label-caps flex items-center gap-1">
+											<span class="material-symbols-outlined text-[14px]" data-weight="fill">star</span> 4.5
+										</span>
+										<span class="font-body-sm text-body-sm text-on-surface-variant">Wonderful (215 reviews)</span>
+									</div>
+									<h4 class="font-h3 text-h3 text-on-surface mb-1">Armani Hotel Milano</h4>
+									<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+										<span class="material-symbols-outlined text-[16px]">location_on</span>
+										Quadrilatero della Moda
+									</p>
+								</div>
+								<div class="flex items-end justify-between mt-md sm:mt-0">
+									<div>
+										<div class="font-mono-data text-[20px] text-on-surface font-semibold">$520 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ night</span></div>
+										<div class="font-body-sm text-[12px] text-on-surface-variant">Total: $1,560</div>
+									</div>
+									<button class="text-primary font-body-sm text-body-sm font-medium hover:text-primary-container transition-colors flex items-center gap-1">
+										View Details <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+									</button>
+								</div>
+							</div>
+						</div>
+						<!-- Hotel Card 3 -->
+						<div class="bg-surface-container-lowest border-[0.5px] border-outline-variant rounded-2xl overflow-hidden hover:ambient-shadow transition-shadow group flex flex-col sm:flex-row h-auto sm:h-[200px]">
+							<div class="w-full sm:w-[200px] h-[200px] bg-surface-variant relative flex-shrink-0">
+								<img alt="Modern hotel room interior" class="w-full h-full object-cover" data-alt="A meticulously designed modern hotel bedroom interior. The room features a plush, perfectly made king-sized bed with crisp white linens and a subtle gray throw. Minimalist wood paneling and soft, indirect LED lighting create a calm, corporate-elegant atmosphere. Large floor-to-ceiling windows hint at a vibrant city outside, but the focus remains on the tranquil, orderly interior space. Colors are muted taupes, whites, and soft grays." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACKYXfwYJOJHzf5oLDFb7fmx9kgYDuDDehzZZPtBbykcRDUuv6pRRuR_j_OBHoEMnnoNi1AyFnQbdLcLZlYqvm84Wwcxi_9QtKXEMQ38qLasEztghkpVE0uUSCu-du-aCbE1cTjt80I4nyCtXiZJ76cUJbwlOitJ9xYJErzdAL2IevMQmKCOEBdX0XGUKhz9CKSKIITY5oUO3pQ9HAJbuBDPEikSGCpuqa6pBIhz_P7lujs5numO4STMuivGJkGVAfMbUT_O64604" />
+								<button class="absolute top-sm right-sm w-8 h-8 bg-surface-container-lowest/80 backdrop-blur rounded-full flex items-center justify-center text-outline hover:text-error transition-colors">
+									<span class="material-symbols-outlined text-[18px]">favorite</span>
+								</button>
+							</div>
+							<div class="p-md flex flex-col justify-between flex-1">
+								<div>
+									<div class="flex items-center gap-2 mb-xs">
+										<span class="bg-[#e8f4fd] text-[#0284c7] px-2 py-1 rounded-full font-label-caps text-label-caps flex items-center gap-1">
+											<span class="material-symbols-outlined text-[14px]" data-weight="fill">star</span> 4.2
+										</span>
+										<span class="font-body-sm text-body-sm text-on-surface-variant">Very Good (890 reviews)</span>
+									</div>
+									<h4 class="font-h3 text-h3 text-on-surface mb-1">NH Collection Milano President</h4>
+									<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+										<span class="material-symbols-outlined text-[16px]">location_on</span>
+										Centro Storico, Milano
+									</p>
+								</div>
+								<div class="flex items-end justify-between mt-md sm:mt-0">
+									<div>
+										<div class="font-mono-data text-[20px] text-on-surface font-semibold">$189 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ night</span></div>
+										<div class="font-body-sm text-[12px] text-on-surface-variant">Total: $567</div>
+									</div>
+									<button class="text-primary font-body-sm text-body-sm font-medium hover:text-primary-container transition-colors flex items-center gap-1">
+										View Details <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+</body>
+
+</html>
+<script>
+	function updateCount(fieldType, change) {
+		// Ekranda görünen span ve gizli inputu buluyoruz
+		const displaySpan = document.getElementById(fieldType + '-display');
+		const hiddenInput = document.getElementById(fieldType + '-input');
+
+		// Mevcut değeri alıp değişikliği ekliyoruz
+		let currentValue = parseInt(hiddenInput.value) || 0;
+		let newValue = currentValue + change;
+
+		// Mantıksal kontroller (Örn: Yetişkin ve Oda sayısı en az 1 olmalı, çocuk 0 olabilir)
+		if (fieldType === 'adults' && newValue < 1) newValue = 1;
+		if (fieldType === 'rooms' && newValue < 1) newValue = 1;
+		if (fieldType === 'children' && newValue < 0) newValue = 0;
+
+		// Hem ekrandaki yazıyı hem de form'a gidecek inputu güncelliyoruz
+		displaySpan.innerText = newValue;
+		hiddenInput.value = newValue;
+	}
+</script>
